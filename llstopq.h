@@ -24,6 +24,7 @@ class LLpriorityqueue {
             pop();
         }
     }
+    int sizeofpq(){return size;}
     bool isempty(){return head == NULL;}
     void push(T val) {
         Node<T>* new_node = new Node<T>(val);
@@ -79,6 +80,51 @@ class LLpriorityqueue {
         }
         return false;
     }
-
+    void merge (const LLpriorityqueue<T>& other) {
+        if (this == &other) {  return; }
+        Node<T>* curr1 = head;
+        Node<T>* curr2 = other.head;
+        Node<T>* newhead = NULL;
+        Node<T>* tail = NULL;
+        while (curr1 != NULL && curr2 != NULL) {
+            Node<T>* temp = NULL;
+            if (curr1->data >= curr2->data) {
+                temp = curr1;
+                curr1 = curr1->next;
+            }
+            else {
+                temp = new Node<T>(curr2->data);
+                curr2 = curr2->next;
+            }
+            if (newhead==NULL) {
+                newhead = temp;
+                tail = newhead;
+            }
+            else {
+                tail->next = temp;
+                tail = tail->next;
+            }
+        }
+        if (curr1 != NULL) {
+            if (newhead == NULL) { newhead = curr1; }
+            else { tail->next = curr1; }
+        }
+        if (curr2 != NULL) {
+            while (curr2 != NULL) {
+                Node<T>* newnode = new Node<T>(curr2->data);
+                if (newhead==NULL) {
+                    newhead = newnode;
+                    tail = newnode;
+                }
+                else {
+                    tail->next = newnode;
+                    tail = tail->next;
+                }
+                curr2 = curr2->next;
+            }
+        }
+        head = newhead;
+        size += other.sizeofpq();
+    }
 };
 #endif //PQLLS_LLSTOPQ_H
